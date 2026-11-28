@@ -1162,6 +1162,73 @@
       color: #76a9e8;
       font-weight: 700;
     }
+
+    /* Dwa modele samogłoskowe */
+    .vowel-model-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+      margin-top: 16px;
+    }
+
+    .vowel-model-grid figure {
+      margin: 0;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      min-width: 0;
+    }
+
+    .vowel-model-grid .vowel-map {
+      margin: 12px auto;
+    }
+
+    .vowel-model-grid figcaption {
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .vowel-model-details {
+      margin-top: 16px;
+      text-align: left;
+    }
+
+    .vowel-model-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .vowel-model-details table {
+      margin: 12px 0;
+    }
+
+    .vowel-model-details th,
+    .vowel-model-details td {
+      position: static;
+      text-align: center;
+    }
+
+    .vowel-model-details p {
+      font-size: 13px;
+    }
+
+    .vowel-model-details .stolarski-model {
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      margin: 16px auto;
+    }
+
+
+    @media (max-width: 700px) {
+      .vowel-model-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -1190,11 +1257,82 @@
           <strong>przednia–środkowa–tylna</strong> oraz <strong>niska–średnia–wysoka</strong>.
         </p>
         <div class="info-strip">
-          <strong>Diagram samogłoskowy dla języka polskiego</strong>
-          <div class="vowel-map">
-            <img src="assets/trojkat_samogloskowy.png" alt="Model trójkąta samogłoskowego w języku polskim">
+          <strong>Dwa modele opisu samogłosek języka polskiego</strong>
+          <div class="vowel-model-grid">
+            <figure>
+              <strong>Model I – fonologiczny (umowny)</strong>
+              <div class="vowel-map">
+                <img src="assets/trojkat_samogloskowy.png" alt="Model trójkąta samogłoskowego w języku polskim">
+              </div>
+              <figcaption>Uproszczony model oparty na trzech umownych wartościach opozycji fonologicznych na osi (−1, 0,
+                +1;
+                wyjątek: é na osi wysokości).</figcaption>
+            </figure>
+            <figure>
+              <strong>Model II – fonetycznie motywowany (Stolarski)</strong>
+              <div class="vowel-map">
+
+                <img src="assets/trapez_samogloskowy.png"
+                  alt="Czworobok samogłoskowy IPA na podstawie Stolarskiego (2025)">
+
+              </div>
+              <figcaption>Model na podstawie przybliżonych pozycji średnich samogłosek z rys. 5
+                w pracy Ł. Stolarskiego (2025). Zachowano oryginalny układ współrzędnych: tylność X (0–1), wysokość Y
+                (0–0,75).</figcaption>
+            </figure>
           </div>
+          <details class="vowel-model-details">
+            <summary>Wartości liczbowe i zasady przeliczenia obu modeli</summary>
+            <div style="overflow-x:auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th rowspan="2">Samogłoska</th>
+                    <th colspan="2">Model I</th>
+                    <th colspan="2">Model II</th>
+                  </tr>
+                  <tr>
+                    <th>Przedniość</th>
+                    <th>Wysokość</th>
+                    <th>Tylność (X)</th>
+                    <th>Wysokość (Y)</th>
+                  </tr>
+                </thead>
+                <tbody id="vowelModelValues"></tbody>
+              </table>
+            </div>
+            <p>Model I zachowuje skalę −1…+1: większa wartość oznacza większą przedniość
+              lub wysokość. Model II zachowuje układ współrzędnych na podstawie badań Stolarskiego:
+              X (tylność) od 0 do 1, Y (wysokość) od 0 do 0,75. W tym modelu wzrost X
+              oznacza przesunięcie ku samogłoskom tylnym, a wzrost Y – ku wysokim.
+              Kierunek osi poziomej jest zatem przeciwny do kierunku w modelu I.</p>
+            <p>Model II wykorzystuje przybliżone odczyty (x, y) niewypełnionych symboli z rys. 5:
+              i (0,14; 0,70), y (0,39; 0,52), e (0,47; 0,24), a (0,72; 0,11),
+              o (0,94; 0,21), u (0,97; 0,55)</p>
+
+            <img class="stolarski-model" src="assets/stolarski.png" alt="model Stolarskiego">
+
+            <p>Są to średnie pozycje przewidywane przez modele
+              sieci neuronowych (n = 42), odczytane z wykresu z dokładnością przybliżoną do dwóch miejsc
+              po przecinku, a nie dokładne dane liczbowe autora. Współrzędnych nie przeskalowano
+              ani nie skorygowano względem nachylenia krawędzi czworoboku. Średnie oblicza się
+              bezpośrednio na podstawie tych wartości. Wysokość 0,75 to górna granica czworoboku,
+              nie górna granica całej siatki rys. 5.</p>
+            <p>W obu modelach ó = u. W modelu II przyjęto zastępczo ą = o, ę = e oraz é
+              (pośrednio między e i i: X = 0,31, Y = 0,47, po zaokrągleniu X). Klasy trójwartościowe są umowne i nie są
+              wyznaczane
+              progami współrzędnych: model II zmienia klasę y z przedniej na środkową,
+              zachowując pozostałe klasy modelu I. Współrzędne są wagami przypisanymi
+              samogłoskom rozpoznanym w tekście, nie pomiarami ich rzeczywistej realizacji w mowie.</p>
+            <p>Źródło: Ł. Stolarski, <i>Positions of Polish phonemic vowels in the IPA Vowel Diagram
+                estimated using neural networks trained on Cardinal Vowel Productions</i>,
+              „Językoznawstwo” 4(25), 2025, s. 23–34, rys. 2 (s. 27) i 5 (s. 31),
+              <a href="https://doi.org/10.25312/j.9869" target="_blank" rel="noopener noreferrer">DOI:
+                10.25312/j.9869</a>.
+            </p>
+          </details>
         </div>
+
         <p>
           Tekst jest dzielony na kolejne <strong>zdania</strong>. Dla każdej samogłoski będącej ośrodkiem sylaby
           obliczana jest pozycja
@@ -1279,6 +1417,14 @@
 
       <div class="options-grid">
         <div class="option-card">
+          <label for="vowelModel">Model przeliczeniowy samogłosek</label>
+          <select id="vowelModel">
+            <option value="discrete" selected>Model I – fonologiczny (umowny)</option>
+            <option value="stolarski">Model II – fonetyczny (na podstawie Stolarskiego, 2025)</option>
+          </select>
+          <small id="vowelModelHint"></small>
+        </div>
+        <div class="option-card">
           <label><input id="skipNonSyllabicI" type="checkbox" checked />Pomijaj [i] w funkcji
             niezgłoskotwórczej</label>
           <small>Pomija „i” w sekwencjach: <code>ie, ié, ia, iu, ię, ią, io, ii, iy, ió</code>. Druga samogłoska
@@ -1328,13 +1474,18 @@
 
       <div id="summaryGrid" class="summary-grid hidden"></div>
 
+      <div class="method-note" id="activeVowelModelNote"></div>
+
       <div class="method-note">
         <strong>Uwaga dotycząca dawnych zapisów:</strong> znak <strong>é</strong> (tzw. e pochylone) w modelu
-        artykulacyjnym pozostaje samogłoską przednią (umownie <strong>+1</strong> na osi
+        I pozostaje samogłoską przednią (umownie <strong>+1</strong> na osi
         przednia–tylna), a na osi wysokości otrzymuje umowną wartość <strong>+0,5</strong>, pośrednią
-        między <strong>e = 0</strong> i <strong>i = +1</strong>. W zestawieniach trójklasowych
-        (wysokie / średnie / niskie) jest przypisywany do klasy średnich; dokładna wartość
-        <strong>+0,5</strong> jest używana w profilach liczbowych i wykresach liniowych.
+        między <strong>e = 0</strong> i <strong>i = +1</strong>.
+        W modelu II przyjęto umownie współrzędne pośrednie między e i i:
+        <strong>X = 0,31</strong> (tylność, po zaokrągleniu) oraz <strong>Y = 0,47</strong> (wysokość).
+        Są to wartości zastępcze, a nie wyniki pomiarów Stolarskiego (2025).
+        W zestawieniach trójklasowych (wysokie / średnie / niskie) é w obu modelach jest przypisywane do klasy średnich;
+        w profilach liczbowych i wykresach liniowych używane są wartości właściwe dla wybranego modelu.
       </div>
 
       <section class="meter-distribution-panel">
@@ -1363,9 +1514,8 @@
 
       <div class="charts-grid">
         <section class="chart-panel">
-          <h3>Oś przednia – środkowa – tylna</h3>
-          <p>Profil miejsca artykulacji w przebiegu całego zdania. −1 = przewaga samogłosek tylnych, 0 = środkowych /
-            równowaga, +1 = przednich.</p>
+          <h3 id="profileHorizontalTitle">Oś tylna – środkowa – przednia</h3>
+          <p id="profileHorizontalDescription"></p>
           <div class="chart-toolbar">
             <span id="frontBackScaleNote" class="chart-scale-note">Zbliżenie skali wokół 0</span>
             <button id="frontBackScaleToggle" class="scale-toggle" type="button">Pełna skala −1…+1</button>
@@ -1374,8 +1524,7 @@
         </section>
         <section class="chart-panel">
           <h3>Oś niska – średnia – wysoka</h3>
-          <p>Profil wysokości samogłosek w przebiegu całego zdania. −1 = przewaga samogłosek niskich, 0 = średnich /
-            równowaga, +1 = wysokich.</p>
+          <p id="profileHeightDescription"></p>
           <div class="chart-toolbar">
             <span id="heightScaleNote" class="chart-scale-note">Zbliżenie skali wokół 0</span>
             <button id="heightScaleToggle" class="scale-toggle" type="button">Pełna skala −1…+1</button>
@@ -1387,8 +1536,8 @@
       <div class="charts-grid">
         <section class="chart-panel">
           <h3>Rozkład miejsca artykulacji</h3>
-          <p>Procentowy skład każdego 10-procentowego odcinka zdania: samogłoski tylne (−1), środkowe (0) i przednie
-            (+1).</p>
+          <p>Procentowy skład każdego 10-procentowego odcinka zdania: samogłoski tylne, środkowe i przednie (klasy
+            według wybranego modelu).</p>
           <div class="chart-wrap"><canvas id="frontBackDistributionChart"></canvas></div>
         </section>
         <section class="chart-panel">
@@ -1424,12 +1573,12 @@
         <div class="charts-grid">
           <section class="chart-panel">
             <h3>Koniec → miejsce artykulacji</h3>
-            <p>−1 = samogłoski tylne, 0 = środkowe / równowaga, +1 = przednie.</p>
+            <p data-model-axis="horizontal"></p>
             <div class="chart-wrap"><canvas id="clauseFrontBackChart"></canvas></div>
           </section>
           <section class="chart-panel">
             <h3>Koniec → wysokość samogłoski</h3>
-            <p>−1 = niskie, 0 = średnie / równowaga, +1 = wysokie.</p>
+            <p data-model-axis="height"></p>
             <div class="chart-wrap"><canvas id="clauseHeightChart"></canvas></div>
           </section>
         </div>
@@ -1445,8 +1594,8 @@
                 <th>Zdań (n)</th>
                 <th>Przednie / środkowe / tylne</th>
                 <th>Wysokie / średnie / niskie</th>
-                <th>Profil P↔T (+1 P / −1 T)</th>
-                <th>Profil N↔W</th>
+                <th data-model-header="horizontal">Przedniość (−1…+1)</th>
+                <th data-model-header="height">Profil N↔W (−1…+1)</th>
               </tr>
             </thead>
             <tbody id="clauseResultBody"></tbody>
@@ -1479,12 +1628,12 @@
         <div class="charts-grid">
           <section class="chart-panel">
             <h3>Początek → miejsce artykulacji</h3>
-            <p>−1 = samogłoski tylne, 0 = środkowe / równowaga, +1 = przednie.</p>
+            <p data-model-axis="horizontal"></p>
             <div class="chart-wrap"><canvas id="onsetFrontBackChart"></canvas></div>
           </section>
           <section class="chart-panel">
             <h3>Początek → wysokość samogłoski</h3>
-            <p>−1 = niskie, 0 = średnie / równowaga, +1 = wysokie.</p>
+            <p data-model-axis="height"></p>
             <div class="chart-wrap"><canvas id="onsetHeightChart"></canvas></div>
           </section>
         </div>
@@ -1497,8 +1646,8 @@
                 <th>Zdań (n)</th>
                 <th>Przednie / środkowe / tylne</th>
                 <th>Wysokie / średnie / niskie</th>
-                <th>Profil P↔T (+1 P / −1 T)</th>
-                <th>Profil N↔W</th>
+                <th data-model-header="horizontal">Przedniość (−1…+1)</th>
+                <th data-model-header="height">Profil N↔W (−1…+1)</th>
               </tr>
             </thead>
             <tbody id="onsetResultBody"></tbody>
@@ -1562,21 +1711,52 @@
         ]
       };
 
-      // Wartości osi: front/back: +1 przednia, 0 środkowa, -1 tylna.
+      // Wartości osi: front/back: -1 tylna, 0 środkowa, +1 przednia.
       // height: +1 wysoka, 0 średnia, -1 niska.
       // Historyczne é (e pochylone): przednie jak e, wysokość pośrednia między e i i = +0.5.
       // W rozkładach trójklasowych pozostaje w klasie "mid", natomiast średnie liczone są z height = 0.5.
-      const VOWEL_FEATURES = {
+      const VOWEL_FEATURES_DISCRETE = {
         a: { normalized: "a", fb: 0, height: -1, fbClass: "central", heightClass: "low" },
-        e: { normalized: "e", fb: 1, height: 0, fbClass: "front", heightClass: "mid" },
-        é: { normalized: "é", fb: 1, height: 0.5, fbClass: "front", heightClass: "mid" },
-        i: { normalized: "i", fb: 1, height: 1, fbClass: "front", heightClass: "high" },
-        y: { normalized: "y", fb: 1, height: 1, fbClass: "front", heightClass: "high" },
+        e: { normalized: "e", fb: +1, height: 0, fbClass: "front", heightClass: "mid" },
+        é: { normalized: "é", fb: +1, height: 0.5, fbClass: "front", heightClass: "mid" },
+        i: { normalized: "i", fb: +1, height: 1, fbClass: "front", heightClass: "high" },
+        y: { normalized: "y", fb: +1, height: 1, fbClass: "front", heightClass: "high" },
         o: { normalized: "o", fb: -1, height: 0, fbClass: "back", heightClass: "mid" },
         u: { normalized: "u", fb: -1, height: 1, fbClass: "back", heightClass: "high" },
         ó: { normalized: "u", fb: -1, height: 1, fbClass: "back", heightClass: "high" },
         ą: { normalized: "ą", fb: -1, height: 0, fbClass: "back", heightClass: "mid" },
-        ę: { normalized: "ę", fb: 1, height: 0, fbClass: "front", heightClass: "mid" }
+        ę: { normalized: "ę", fb: +1, height: 0, fbClass: "front", heightClass: "mid" }
+      };
+
+      // Model II: przybliżone współrzędne z rys. 5 Stolarskiego (2025), bez transformacji.
+      // Wspólne pole fb w modelu II oznacza tylność (X), a nie przedniość.
+      // Kody ciągłe są zaokrąglone do 2 miejsc; klasy są odrębną konwencją.
+      const VOWEL_FEATURES_STOLARSKI = {
+        a: { normalized: "a", fb: 0.72, height: 0.11, fbClass: "central", heightClass: "low" },
+        e: { normalized: "e", fb: 0.47, height: 0.24, fbClass: "front", heightClass: "mid" },
+        é: { normalized: "é", fb: 0.31, height: 0.47, fbClass: "front", heightClass: "mid" },
+        i: { normalized: "i", fb: 0.14, height: 0.70, fbClass: "front", heightClass: "high" },
+        y: { normalized: "y", fb: 0.39, height: 0.52, fbClass: "central", heightClass: "high" },
+        o: { normalized: "o", fb: 0.94, height: 0.21, fbClass: "back", heightClass: "mid" },
+        u: { normalized: "u", fb: 0.97, height: 0.55, fbClass: "back", heightClass: "high" },
+        ó: { normalized: "u", fb: 0.97, height: 0.55, fbClass: "back", heightClass: "high" },
+        ą: { normalized: "ą", fb: 0.94, height: 0.21, fbClass: "back", heightClass: "mid" },
+        ę: { normalized: "ę", fb: 0.47, height: 0.24, fbClass: "front", heightClass: "mid" }
+      };
+
+      const VOWEL_MODELS = {
+        discrete: {
+          label: "Model I – fonologiczny (umowny)",
+          features: VOWEL_FEATURES_DISCRETE,
+          hint: "Wartości umowne na podstawie opozycji fonologicznych (−1, 0, +1; é: +0,5 na osi wysokości).",
+          note: "Historyczne é: przedniość +1, wysokość +0,5; w zestawieniach trójklasowych é należy do klasy średnich."
+        },
+        stolarski: {
+          label: "Model II – fonetyczny (na podstawie Stolarskiego, 2025)",
+          features: VOWEL_FEATURES_STOLARSKI,
+          hint: "Przybliżone współrzędne Stolarskiego (2025): tylność 0–1, wysokość 0–0,75. Wzrost tylności oznacza przesunięcie ku tyłowi.",
+          note: "Współrzędne są przybliżonymi odczytami rys. 5 Stolarskiego (2025), bez normalizacji. Tylność X: 0–1 (większa wartość = bardziej tylna); wysokość Y: 0–0,75 (większa = wyższa). Klasy są umowne: y jest środkowe, pozostałe klasy jak w modelu I. Historyczne é: X = 0,31, Y = 0,47; ą i ę mają zastępcze współrzędne o i e."
+        }
       };
 
       const SEGMENTS = [
@@ -1629,7 +1809,12 @@
         librarySearch: document.getElementById("librarySearch"),
         libraryNoResults: document.getElementById("libraryNoResults"),
         skipI: document.getElementById("skipNonSyllabicI"),
+        vowelModel: document.getElementById("vowelModel"),
+        vowelModelHint: document.getElementById("vowelModelHint"),
+        vowelModelValues: document.getElementById("vowelModelValues"),
+        activeVowelModelNote: document.getElementById("activeVowelModelNote"),
         aggregation: document.getElementById("aggregationMode"),
+
         status: document.getElementById("status"),
         analysisLoader: document.getElementById("analysisLoader"),
         analysisLoaderMessage: document.getElementById("analysisLoaderMessage"),
@@ -1653,6 +1838,7 @@
 
       const state = {
         analyzed: [],
+        vowelModel: "discrete",
         sourceLines: 0,
         skippedActors: 0,
         removedStageChars: 0,
@@ -1663,6 +1849,13 @@
 
       function init() {
         renderLibrary(APP_CONFIG.library);
+        renderVowelModelValues();
+        updateVowelModelHint();
+        DOM.vowelModel.addEventListener("change", () => {
+          updateVowelModelHint();
+          if (DOM.input.value.trim()) analyzeCurrentText();
+          else if (state.analyzed.length || !DOM.analysisLoader.hidden) clearAll();
+        });
         DOM.analyze.addEventListener("click", analyzeCurrentText);
         DOM.clear.addEventListener("click", clearAll);
         DOM.csv.addEventListener("click", exportCsv);
@@ -1778,6 +1971,20 @@
         reader.readAsText(file, "utf-8");
       }
 
+      function renderVowelModelValues() {
+        const format = (n) => (n > 0 ? "+" : "") + String(n).replace("-", "−").replace(".", ",");
+        DOM.vowelModelValues.innerHTML = ["i", "y", "e", "a", "o", "u", "ó", "ą", "ę", "é"]
+          .map(raw => {
+            const d = VOWEL_FEATURES_DISCRETE[raw], c = VOWEL_FEATURES_STOLARSKI[raw];
+            return `<tr><th scope="row">${raw}</th>${[d.fb, d.height].map(n => `<td>${format(n)}</td>`).join("")}${[c.fb, c.height].map(n => `<td>${n.toFixed(2).replace(".", ",")}</td>`).join("")}</tr>`;
+          }).join("");
+      }
+
+      function updateVowelModelHint() {
+        DOM.vowelModelHint.textContent = VOWEL_MODELS[DOM.vowelModel.value].hint +
+          " Zmiana modelu przelicza wprowadzony tekst.";
+      }
+
       function reanalyzeIfPossible() {
         if (DOM.input.value.trim()) analyzeCurrentText();
       }
@@ -1808,6 +2015,9 @@
 
         // Unieważnij ewentualną wcześniejszą analizę (np. po zmianie opcji).
         const runId = ++state.analysisVersion;
+        // Zapisujemy ustawienia dla tej konkretnej analizy (także w trakcie pracy partiami).
+        const modelId = DOM.vowelModel.value;
+        const options = { skipI: DOM.skipI.checked, vowelModel: modelId };
         state.analyzed = [];
         DOM.results.classList.remove("visible");
         DOM.csv.disabled = true;
@@ -1824,7 +2034,6 @@
           if (runId !== state.analysisVersion) return;
 
           const reconstructed = reconstructSentences(text);
-          const options = { skipI: DOM.skipI.checked };
           const totalSentences = reconstructed.sentences.length;
           const analyzed = [];
           updateAnalysisLoader(`Analizowanie zdań: 0 z ${totalSentences}`, 5);
@@ -1848,6 +2057,7 @@
           if (runId !== state.analysisVersion) return;
 
           state.analyzed = analyzed;
+          state.vowelModel = modelId;
           state.sourceLines = reconstructed.sourceLines;
           state.skippedActors = reconstructed.skippedActors;
           state.removedStageChars = reconstructed.removedStageChars;
@@ -2045,6 +2255,7 @@
       // Ą, Ę i historyczne É są pełnoprawnymi jądrami sylab i są analizowane zgodnie z własnymi cechami artykulacyjnymi.
       function getSyllableUnits(text, options) {
         const units = [];
+        const features = VOWEL_MODELS[options.vowelModel || "discrete"].features;
         // NFC scala również zapis rozłożony e + znak akcentu w pojedyncze "é".
         const normalizedText = String(text || "").normalize("NFC");
         const lowerText = normalizedText.toLocaleLowerCase("pl");
@@ -2052,7 +2263,7 @@
 
         for (const ch of normalizedText) {
           const raw = ch.toLocaleLowerCase("pl");
-          const feature = VOWEL_FEATURES[raw];
+          const feature = features[raw];
           if (feature) {
             const nonSyllabicI = raw === "i" && options.skipI && isNonSyllabicI(lowerText, charIndex);
             if (!nonSyllabicI) {
@@ -2208,13 +2419,38 @@
           DOM.aggregation.value
         );
 
+        updateModelAxisDescriptions();
         renderCharts(profile);
         renderSentenceAverages(state.analyzed);
 
         DOM.resultsMeta.textContent =
           `Liczba zdań: ${state.analyzed.length}. ` +
           `Profil całego zdania: ${APP_CONFIG.normalizedPositionBins} przedziałów pozycji względnej 0–100%. ` +
-          `Sposób liczenia: ${DOM.aggregation.value === "sentence" ? "średnia ze zdań" : "ważony samogłoskami"}.`;
+          `Sposób liczenia: ${DOM.aggregation.value === "sentence" ? "średnia ze zdań" : "ważony samogłoskami"}. ` +
+          `Model: ${VOWEL_MODELS[state.vowelModel].label}.`;
+        DOM.activeVowelModelNote.textContent = VOWEL_MODELS[state.vowelModel].label + ". " +
+          VOWEL_MODELS[state.vowelModel].note;
+      }
+
+      function isContinuousModel() { return state.vowelModel === "stolarski"; }
+
+      function horizontalAxisName() { return isContinuousModel() ? "Tylność" : "Przedniość"; }
+
+      function updateModelAxisDescriptions() {
+        const continuous = isContinuousModel();
+        const horizontal = continuous
+          ? "Tylność X: 0 = przednia krawędź odniesienia, 1 = tylna. Większa wartość oznacza bardziej tylny profil."
+          : "−1 = skrajnie tylna, 0 = środek skali, +1 = skrajnie przednia. Większa wartość oznacza bardziej przedni profil.";
+        const height = continuous
+          ? "Wysokość Y: 0 = dolna krawędź czworoboku, 0,75 = górna. Większa wartość oznacza wyższą samogłoskę."
+          : "−1 = skrajnie niska, 0 = środek skali, +1 = skrajnie wysoka.";
+        document.getElementById("profileHorizontalTitle").textContent = continuous ? "Oś przednia – tylna (tylność X)" : "Oś tylna – środkowa – przednia";
+        document.getElementById("profileHorizontalDescription").textContent = "Średni profil w przebiegu całego zdania. " + horizontal;
+        document.getElementById("profileHeightDescription").textContent = "Średnia wysokość w przebiegu całego zdania. " + height;
+        document.querySelectorAll('[data-model-axis="horizontal"]').forEach(el => el.textContent = horizontal);
+        document.querySelectorAll('[data-model-axis="height"]').forEach(el => el.textContent = height);
+        document.querySelectorAll('[data-model-header="horizontal"]').forEach(el => el.textContent = continuous ? "Tylność X (0–1)" : "Przedniość (−1…+1)");
+        document.querySelectorAll('[data-model-header="height"]').forEach(el => el.textContent = continuous ? "Wysokość Y (0–0,75)" : "Profil N↔W (−1…+1)");
       }
 
       const averageNumberFormat = new Intl.NumberFormat("pl-PL", {
@@ -2424,7 +2660,7 @@
             label(ctx) {
               const value = Number(ctx.raw);
               return Number.isFinite(value)
-                ? ` profil: ${value >= 0 ? "+" : ""}${value.toFixed(3)}`
+                ? ` profil: ${fmtScore(value)}`
                 : " brak danych";
             },
             afterLabel(ctx) {
@@ -2512,7 +2748,7 @@
         <h3>${label}</h3>
         <small>${c.total} obserwacji samogłoskowych</small>
         <div class="score">
-          <div class="score-box"><span>przednia (+1) ↔ tylna (−1)</span><strong>${fmtScore(item.fbScore)}</strong></div>
+          <div class="score-box"><span>${horizontalAxisName()}</span><strong>${fmtScore(item.fbScore)}</strong></div>
           <div class="score-box"><span>niska ↔ wysoka</span><strong>${fmtScore(item.heightScore)}</strong></div>
         </div>
         <div class="mini-counts">
@@ -2553,7 +2789,7 @@
           },
           options: normalizedProfileChartOptions(
             { minLabel: "tylna", midLabel: "środkowa", maxLabel: "przednia" },
-            getProfileScaleBounds(finiteFb, state.profileScaleMode.frontBack),
+            getProfileScaleBounds(finiteFb, state.profileScaleMode.frontBack, "frontBack"),
             profile
           )
         }));
@@ -2576,7 +2812,7 @@
           },
           options: normalizedProfileChartOptions(
             { minLabel: "niska", midLabel: "średnia", maxLabel: "wysoka" },
-            getProfileScaleBounds(finiteHeight, state.profileScaleMode.height),
+            getProfileScaleBounds(finiteHeight, state.profileScaleMode.height, "height"),
             profile
           )
         }));
@@ -2714,8 +2950,8 @@
         const labels = profile.map(point => point.label);
         const fbValues = profile.map(point => point.fb).filter(Number.isFinite);
         const heightValues = profile.map(point => point.height).filter(Number.isFinite);
-        const fbBounds = getProfileScaleBounds(fbValues, "zoom");
-        const heightBounds = getProfileScaleBounds(heightValues, "zoom");
+        const fbBounds = getProfileScaleBounds(fbValues, "zoom", "frontBack");
+        const heightBounds = getProfileScaleBounds(heightValues, "zoom", "height");
 
         state.charts.push(new Chart(document.getElementById("clauseFrontBackChart"), {
           type: "line",
@@ -2772,8 +3008,8 @@
         const labels = profile.map(point => point.label);
         const fbValues = profile.map(point => point.fb).filter(Number.isFinite);
         const heightValues = profile.map(point => point.height).filter(Number.isFinite);
-        const fbBounds = getProfileScaleBounds(fbValues, "zoom");
-        const heightBounds = getProfileScaleBounds(heightValues, "zoom");
+        const fbBounds = getProfileScaleBounds(fbValues, "zoom", "frontBack");
+        const heightBounds = getProfileScaleBounds(heightValues, "zoom", "height");
 
         state.charts.push(new Chart(document.getElementById("onsetFrontBackChart"), {
           type: "line",
@@ -2844,7 +3080,7 @@
                 },
                 label(ctx) {
                   const y = Number(ctx.raw);
-                  return Number.isFinite(y) ? ` profil: ${y >= 0 ? "+" : ""}${y.toFixed(3)}` : " brak danych";
+                  return Number.isFinite(y) ? ` profil: ${fmtScore(y)}` : " brak danych";
                 },
                 afterLabel(ctx) {
                   const point = profile[ctx.dataIndex];
@@ -2860,10 +3096,12 @@
             },
             y: {
               min: bounds.min, max: bounds.max,
+              title: { display: true, text: labels.minLabel === "niska" ? "Wysokość" : horizontalAxisName() },
               ticks: {
                 stepSize: bounds.stepSize,
                 callback(value) {
                   const numeric = Number(value);
+                  if (isContinuousModel()) return formatScaleNumber(numeric);
                   if (Math.abs(numeric) < 1e-9) return `0 ${labels.midLabel}`;
                   if (Math.abs(numeric + 1) < 1e-9) return `−1 ${labels.minLabel}`;
                   if (Math.abs(numeric - 1) < 1e-9) return `+1 ${labels.maxLabel}`;
@@ -2871,8 +3109,8 @@
                 }
               },
               grid: {
-                color: ctx => Math.abs(Number(ctx.tick?.value)) < 1e-9 ? "rgba(22,63,143,.38)" : "rgba(29,58,108,.08)",
-                lineWidth: ctx => Math.abs(Number(ctx.tick?.value)) < 1e-9 ? 1.5 : 1
+                color: ctx => !isContinuousModel() && Math.abs(Number(ctx.tick?.value)) < 1e-9 ? "rgba(22,63,143,.38)" : "rgba(29,58,108,.08)",
+                lineWidth: ctx => !isContinuousModel() && Math.abs(Number(ctx.tick?.value)) < 1e-9 ? 1.5 : 1
               }
             }
           }
@@ -2897,7 +3135,7 @@
                 },
                 label(ctx) {
                   const y = Number(ctx.raw);
-                  return Number.isFinite(y) ? ` profil: ${y >= 0 ? "+" : ""}${y.toFixed(3)}` : " brak danych";
+                  return Number.isFinite(y) ? ` profil: ${fmtScore(y)}` : " brak danych";
                 },
                 afterLabel(ctx) {
                   const point = profile[ctx.dataIndex];
@@ -2913,10 +3151,12 @@
             },
             y: {
               min: bounds.min, max: bounds.max,
+              title: { display: true, text: labels.minLabel === "niska" ? "Wysokość" : horizontalAxisName() },
               ticks: {
                 stepSize: bounds.stepSize,
                 callback(value) {
                   const numeric = Number(value);
+                  if (isContinuousModel()) return formatScaleNumber(numeric);
                   if (Math.abs(numeric) < 1e-9) return `0 ${labels.midLabel}`;
                   if (Math.abs(numeric + 1) < 1e-9) return `−1 ${labels.minLabel}`;
                   if (Math.abs(numeric - 1) < 1e-9) return `+1 ${labels.maxLabel}`;
@@ -2924,15 +3164,27 @@
                 }
               },
               grid: {
-                color: ctx => Math.abs(Number(ctx.tick?.value)) < 1e-9 ? "rgba(22,63,143,.38)" : "rgba(29,58,108,.08)",
-                lineWidth: ctx => Math.abs(Number(ctx.tick?.value)) < 1e-9 ? 1.5 : 1
+                color: ctx => !isContinuousModel() && Math.abs(Number(ctx.tick?.value)) < 1e-9 ? "rgba(22,63,143,.38)" : "rgba(29,58,108,.08)",
+                lineWidth: ctx => !isContinuousModel() && Math.abs(Number(ctx.tick?.value)) < 1e-9 ? 1.5 : 1
               }
             }
           }
         };
       }
 
-      function getProfileScaleBounds(values, mode) {
+      function getProfileScaleBounds(values, mode, axis) {
+        if (isContinuousModel()) {
+          const max = axis === "height" ? .75 : 1;
+          if (mode === "full") return { min: 0, max, stepSize: axis === "height" ? .25 : .2 };
+          const finite = values.filter(Number.isFinite);
+          if (!finite.length) return { min: 0, max, stepSize: axis === "height" ? .25 : .2 };
+          const step = .05;
+          const lo = Math.min(...finite), hi = Math.max(...finite);
+          const center = (lo + hi) / 2;
+          const min = Math.max(0, Math.floor((Math.min(lo - step, center - .10) + 1e-9) / step) * step);
+          const upper = Math.min(max, Math.ceil((Math.max(hi + step, center + .10) - 1e-9) / step) * step);
+          return { min: Number(min.toFixed(2)), max: Number(upper.toFixed(2)), stepSize: upper - min > .4 ? .1 : .05 };
+        }
         if (mode === "full") return { min: -1, max: 1, stepSize: .5 };
 
         const finiteValues = values.filter(Number.isFinite);
@@ -2944,6 +3196,7 @@
       }
 
       function formatScaleNumber(value) {
+        if (isContinuousModel()) return Number(value).toFixed(2).replace(/0$/, "").replace(/\.$/, "").replace(".", ",");
         const rounded = Math.round(Number(value) * 10) / 10;
         if (Object.is(rounded, -0)) return "0";
         return rounded > 0 ? `+${rounded.toFixed(1)}` : rounded.toFixed(1).replace("-", "−");
@@ -2957,13 +3210,14 @@
 
         configs.forEach(({ key, button, note, values }) => {
           const mode = state.profileScaleMode[key];
-          const bounds = getProfileScaleBounds(values, mode);
+          const bounds = getProfileScaleBounds(values, mode, key);
+          const fullLabel = isContinuousModel() ? (key === "height" ? "Pełna skala 0–0,75" : "Pełna skala 0–1") : "Pełna skala −1…+1";
           if (mode === "full") {
             button.textContent = "Przybliż skalę";
-            note.textContent = "Pełna skala −1…+1";
+            note.textContent = fullLabel;
             button.setAttribute("aria-pressed", "true");
           } else {
-            button.textContent = "Pełna skala −1…+1";
+            button.textContent = fullLabel;
             note.textContent = `Zbliżenie: ${formatScaleNumber(bounds.min)}…${formatScaleNumber(bounds.max)}`;
             button.setAttribute("aria-pressed", "false");
           }
@@ -2981,15 +3235,16 @@
           plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${Number(ctx.raw).toFixed(3)}` } } },
           scales: {
             y: {
-              min: bounds.min, max: bounds.max, ticks: {
+              min: bounds.min, max: bounds.max, title: { display: true, text: labels.minLabel === "niska" ? "Wysokość" : horizontalAxisName() }, ticks: {
                 stepSize: bounds.stepSize, callback(value) {
                   const numeric = Number(value);
+                  if (isContinuousModel()) return formatScaleNumber(numeric);
                   if (Math.abs(numeric) < 1e-9) return `0 ${labels.midLabel}`;
                   if (Math.abs(numeric + 1) < 1e-9) return `−1 ${labels.minLabel}`;
                   if (Math.abs(numeric - 1) < 1e-9) return `+1 ${labels.maxLabel}`;
                   return numeric > 0 ? `+${numeric.toFixed(1)}` : numeric.toFixed(1).replace("-", "−");
                 }
-              }, grid: { color: ctx => Math.abs(Number(ctx.tick?.value)) < 1e-9 ? "rgba(22,63,143,.38)" : "rgba(29,58,108,.08)", lineWidth: ctx => Math.abs(Number(ctx.tick?.value)) < 1e-9 ? 1.5 : 1 }
+              }, grid: { color: ctx => !isContinuousModel() && Math.abs(Number(ctx.tick?.value)) < 1e-9 ? "rgba(22,63,143,.38)" : "rgba(29,58,108,.08)", lineWidth: ctx => !isContinuousModel() && Math.abs(Number(ctx.tick?.value)) < 1e-9 ? 1.5 : 1 }
             },
             x: { grid: { display: false } }
           }
@@ -3011,20 +3266,20 @@
 
       function exportCsv() {
         if (!state.analyzed.length) return;
-        const header = ["nr", "zdanie", "liczba_sylab", "segment", "zakres_sylab", "jadra_sylab", "samogloski_analizowane", "przednie", "srodkowe", "tylne", "wysokie", "srednie", "niskie", "profil_przednia_tylna", "profil_niska_wysoka"];
+        const header = ["nr", "zdanie", "liczba_sylab", "segment", "zakres_sylab", "jadra_sylab", "samogloski_analizowane", "przednie", "srodkowe", "tylne", "wysokie", "srednie", "niskie", (isContinuousModel() ? "profil_tylnosc_X" : "profil_przednia_tylna"), "profil_niska_wysoka", "model_samoglosek", "os_miejsca_artykulacji"];
         const rows = [header];
         state.analyzed.forEach(row => {
           SEGMENTS.forEach(({ key, label }) => {
             const s = row.segments[key], c = s.counts;
             const zakres = s.syllableCount ? `${s.syllableStart}-${s.syllableEnd}` : "";
-            rows.push([row.number, row.text, row.syllables, label, zakres, s.fragment, c.total, c.front, c.central, c.back, c.high, c.mid, c.low, s.fbScore ?? "", s.heightScore ?? ""]);
+            rows.push([row.number, row.text, row.syllables, label, zakres, s.fragment, c.total, c.front, c.central, c.back, c.high, c.mid, c.low, s.fbScore ?? "", s.heightScore ?? "", state.vowelModel, horizontalAxisName()]);
           });
         });
         const csv = rows.map(r => r.map(csvCell).join(";")).join("\n");
         const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url; a.download = "profil_foniczny_zdania.csv"; a.click();
+        a.href = url; a.download = `profil_foniczny_zdania_${state.vowelModel === "stolarski" ? "stolarski_oryginalna_skala" : state.vowelModel}.csv`; a.click();
         URL.revokeObjectURL(url);
       }
 
@@ -3033,7 +3288,7 @@
         const header = [
           "nr", "zdanie", "liczba_sylab", "pozycja_od_poczatku", "pozycja_od_konca",
           "samogloska", "samogloska_znormalizowana", "miejsce_artykulacji_kod",
-          "wysokosc_kod", "klasa_miejsca", "klasa_wysokosci"
+          "wysokosc_kod", "klasa_miejsca", "klasa_wysokosci", "model_samoglosek", "os_miejsca_artykulacji"
         ];
         const rows = [header];
 
@@ -3043,7 +3298,7 @@
               row.number, row.text, row.syllables,
               observation.syllableIndex, -observation.fromEnd, observation.raw,
               observation.normalized, observation.fb, observation.height,
-              observation.fbClass, observation.heightClass
+              observation.fbClass, observation.heightClass, state.vowelModel, horizontalAxisName()
             ]);
           });
         });
@@ -3058,7 +3313,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "profil_foniczny_zdania_pozycje.csv";
+        a.download = `profil_foniczny_zdania_pozycje_${state.vowelModel === "stolarski" ? "stolarski_oryginalna_skala" : state.vowelModel}.csv`;
         a.click();
         URL.revokeObjectURL(url);
       }
@@ -3076,7 +3331,8 @@
           "Liczba sylab": row.syllables,
           "Profil sylaba po sylabie": (row.syllableObservations || [])
             .map(observation => `${observation.raw} (${getFbClassShort(observation.fbClass)}/${getHeightClassShort(observation.heightClass)})`)
-            .join(" · ")
+            .join(" · "),
+          "Model samogłosek": state.vowelModel
         }));
 
         const syllableRows = [];
@@ -3090,10 +3346,11 @@
               "Pozycja od końca": -observation.fromEnd,
               "Samogłoska": observation.raw,
               "Samogłoska znormalizowana": observation.normalized,
-              "Miejsce artykulacji – kod": observation.fb,
+              [horizontalAxisName() + " – kod"]: observation.fb,
               "Miejsce artykulacji – klasa": observation.fbClass,
               "Wysokość – kod": observation.height,
-              "Wysokość – klasa": observation.heightClass
+              "Wysokość – klasa": observation.heightClass,
+              "Model samogłosek": state.vowelModel
             });
           });
         });
@@ -3103,16 +3360,23 @@
         const syllableSheet = XLSX.utils.json_to_sheet(syllableRows);
 
         sentenceSheet["!cols"] = [
-          { wch: 8 }, { wch: 80 }, { wch: 14 }, { wch: 80 }
+          { wch: 8 }, { wch: 80 }, { wch: 14 }, { wch: 80 }, { wch: 22 }
         ];
         syllableSheet["!cols"] = [
           { wch: 10 }, { wch: 70 }, { wch: 20 }, { wch: 20 }, { wch: 18 },
-          { wch: 14 }, { wch: 24 }, { wch: 24 }, { wch: 24 }, { wch: 18 }, { wch: 22 }
+          { wch: 14 }, { wch: 24 }, { wch: 24 }, { wch: 24 }, { wch: 18 }, { wch: 22 }, { wch: 22 }
         ];
 
         XLSX.utils.book_append_sheet(workbook, sentenceSheet, "Zdania");
         XLSX.utils.book_append_sheet(workbook, syllableSheet, "Sylaby");
-        XLSX.writeFile(workbook, "profil_foniczny_zdania_kontrola.xlsx", { compression: true });
+        const modelSheet = XLSX.utils.json_to_sheet(Object.entries(VOWEL_MODELS[state.vowelModel].features)
+          .map(([raw, f]) => ({
+            "Model": state.vowelModel, "Samogłoska": raw, [horizontalAxisName()]: f.fb, "Wysokość": f.height,
+            "Klasa miejsca": f.fbClass, "Klasa wysokości": f.heightClass,
+            "Podstawa wartości": isContinuousModel() ? (["ą", "ę", "é"].includes(raw) ? "wartość zastępcza" : "przybliżony odczyt rys. 5 (ó = u)") : "model fonologiczny (umowny)"
+          })));
+        XLSX.utils.book_append_sheet(workbook, modelSheet, "Model");
+        XLSX.writeFile(workbook, `profil_foniczny_zdania_kontrola_${state.vowelModel === "stolarski" ? "stolarski_oryginalna_skala" : state.vowelModel}.xlsx`, { compression: true });
       }
 
       function clearAll() {
@@ -3151,7 +3415,7 @@
       function safeDivide(a, b) { return b ? a / b : null; }
       function percentage(a, b) { return b ? (a / b) * 100 : 0; }
       function pct(a, b) { return b ? `${((a / b) * 100).toFixed(1)}%` : "–"; }
-      function fmtScore(v) { return v === null || Number.isNaN(v) ? "–" : `${v >= 0 ? "+" : ""}${v.toFixed(3)}`; }
+      function fmtScore(v) { return v === null || Number.isNaN(v) ? "–" : `${!isContinuousModel() && v >= 0 ? "+" : ""}${v.toFixed(3)}`; }
       function csvCell(value) { const s = String(value ?? ""); return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
       function escapeHtml(value) { return String(value).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }
 
